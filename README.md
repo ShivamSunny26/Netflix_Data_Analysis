@@ -1,96 +1,60 @@
-# 🎬 Netflix Titles – Exploratory Data Analysis (Python)
+# Netflix Titles — Exploratory Data Analysis
 
-This project explores the **Netflix Titles dataset** using Python and Jupyter Notebook 📊.
-The aim was to practice **real-world data cleaning and exploratory analysis** and understand how Netflix content is distributed across **time, countries, genres, and audience ratings**.
+An exploratory data analysis project using Python, Pandas, Matplotlib, Seaborn, and the Netflix Titles catalog dataset.
 
-The dataset contains messy and missing values, making it a good representation of real industry data.
+The notebook focuses on data quality, reproducible cleaning, and clear analysis of catalog metadata. It distinguishes Movie runtimes from TV Show season counts and documents how multi-valued fields affect category counts.
 
----
+## Project goals
 
-## 🔍 What this project covers
+- Inspect and validate a real-world CSV dataset.
+- Handle missing, inconsistent, and misplaced values safely.
+- Analyze the distribution of Movies and TV Shows.
+- Explore catalog additions by year, country associations, genres, content ratings, movie runtimes, and TV Show seasons.
+- Present results with readable visualizations and clear metric definitions.
 
-✅ Cleaning and preprocessing real-world data
-✅ Handling missing and inconsistent values
-✅ Exploratory Data Analysis (EDA)
-✅ Creating clean, readable visualizations
-✅ Extracting basic business insights
+## Dataset
 
----
+- File: `netflix_titles.csv`
+- Source: Netflix Titles dataset commonly distributed through Kaggle.
+- Expected shape in the included snapshot: 8,807 rows and 12 columns.
+- Fields include title ID, type, title, director, cast, country, date added, release year, rating, duration, genres, and description.
 
-## 🛠 Tools used
+This is catalog metadata. It does **not** contain viewership, revenue, subscriber behavior, user review scores, or popularity metrics. Therefore, the notebook does not make claims about the most-watched or highest-revenue titles.
 
-* 🐍 Python
-* 📑 Pandas
-* 📈 Matplotlib
-* 🎨 Seaborn
-* 📓 Jupyter Notebook
+## Data cleaning and validation
 
----
+The notebook:
 
-## 📂 Dataset
+1. Normalizes column names and trims whitespace in text fields.
+2. Checks required columns, valid content types, duplicate rows, and unique `show_id` values.
+3. Parses `date_added` as a datetime and derives `year_added`.
+4. Detects complete runtime values incorrectly stored in `rating`, moves them to `duration`, and refuses to overwrite an existing duration.
+5. Parses duration into separate numeric and unit columns.
+6. Keeps Movie runtimes in minutes and TV Show durations in seasons; it never calculates a combined statistic across these incompatible units.
+7. Preserves missing source values. Placeholders such as `Unrated` are applied only for the relevant visualization.
 
-* Source: **Netflix Titles dataset (Kaggle)**
-* ~8,800 records of Movies and TV Shows
-* Includes:
+## Analysis included
 
-  * Type (Movie / TV Show)
-  * Country 🌍
-  * Release year & date added
-  * Rating 🔞
-  * Duration ⏱
-  * Genres 🎭
+- Catalog composition: Movies vs TV Shows.
+- Titles added by year, based on `date_added`.
+- Top countries by title-country associations.
+- Movie runtime distribution in minutes.
+- TV Shows by number of seasons.
+- Most common genres by title-genre associations.
+- Content rating distribution.
 
-Several columns had missing or mixed-format values, which required cleaning before analysis.
+### Important interpretation notes
 
----
+- `release_year` is the original release year; `date_added` is when a title entered the Netflix catalog. They answer different questions.
+- A title can list multiple countries and genres. Those charts count title-country or title-genre associations, so category totals can exceed the number of unique titles.
+- Missing country values are excluded from country rankings rather than presented as a country named “Unknown”.
+- Rows with missing or invalid `date_added` are excluded from the year-added chart and explicitly counted.
+- Movie minutes and TV seasons are different units and are summarized separately.
 
-## 🧹 Data cleaning approach
-
-Key steps performed:
-
-* Renamed columns for consistency
-* Converted date fields into proper datetime format (stripping stray whitespace first)
-* Filled missing values without dropping large amounts of data
-* Moved 3 misplaced runtime values out of the `rating` column into `duration`
-* Extracted numeric values from the `duration` column
-* Treated Movies and TV Shows differently where required
-
-🎯 Goal: **Prepare the data without losing useful information**
-
----
-
-## 📊 Exploratory analysis
-
-This analysis focuses on questions such as:
-
-* 🎥 How is Netflix content split between Movies and TV Shows?
-* 📈 How has content addition changed over time?
-* 🌍 Which countries contribute the most content?
-* ⏱ What is the typical duration of Netflix movies?
-* 📺 How many seasons do most TV shows have?
-* 👥 Which audience ratings dominate the platform?
-
-All visualizations are designed to be **simple, clean, and dashboard-style**.
-
----
-
-## 💡 Key observations
-
-📌 Movies form a larger share of Netflix’s catalog
-📌 Content additions increased sharply after 2015
-📌 Peak growth occurred around **2018–2020**
-📌 The **USA, India, and UK** are major content contributors
-📌 Most movies are between **80–120 minutes**
-📌 Many TV shows have **1–2 seasons**
-📌 Netflix mainly targets **teen and adult audiences**
-
----
-
-## 📁 Project structure
+## Repository structure
 
 ```
 Netflix_Data_Analysis/
-│
 ├── netflix.ipynb
 ├── netflix_titles.csv
 ├── requirements.txt
@@ -98,43 +62,50 @@ Netflix_Data_Analysis/
 └── README.md
 ```
 
-Run the notebook from the project root (it reads `netflix_titles.csv` from the current directory):
+## Run locally
 
+Use Python 3.10 or newer.
+
+```bash
+git clone https://github.com/ShivamSunny26/Netflix_Data_Analysis.git
+cd Netflix_Data_Analysis
+python -m venv .venv
 ```
-pip install -r requirements.txt
+
+Activate the virtual environment:
+
+**Windows**
+```bash
+.venv\\Scripts\\activate
+```
+
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies and launch Jupyter:
+
+```bash
+python -m pip install -r requirements.txt
 jupyter notebook netflix.ipynb
 ```
 
----
+Run the notebook from the repository root so it can find `netflix_titles.csv`. The notebook includes a clear error message if the dataset is missing or required columns are absent.
 
-## 🎯 Why this project
+## Tools
 
-This project helped me practice:
+- Python
+- Pandas
+- Matplotlib
+- Seaborn
+- Jupyter Notebook
 
-* Working with unclean, real-world datasets
-* Performing structured EDA before modeling
-* Turning raw data into understandable insights
+## Limitations
 
-It is part of my **data analytics learning journey** 🚀.
+The dataset is a snapshot of catalog metadata and may not represent the current Netflix catalog. Country and genre fields are multi-valued, and missing metadata can affect category comparisons. Findings should be interpreted as descriptive catalog analysis, not causal conclusions or measures of audience engagement.
 
----
+## Contact
 
-## 🔮 Next steps
-
-* Genre analysis by country 🌍
-* Text analysis on descriptions (NLP)
-* Interactive dashboard (Power BI / Tableau)
-* Applying similar analysis to other datasets
-
----
-
-## 🤝 Contact
-
-If you have feedback or suggestions, feel free to connect 🙂
-
-🔗 **LinkedIn:** *[Shivam Kumar](https://www.linkedin.com/in/shivamkumar2607/)*
-
----
-
-
-
+**Shivam Kumar**  
+[LinkedIn](https://www.linkedin.com/in/shivamkumar2607/)
